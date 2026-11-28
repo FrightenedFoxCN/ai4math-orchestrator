@@ -82,7 +82,7 @@ impl Config {
             .env("PATH", "/usr/bin:/bin")
             .env(
                 "AI4MATH_BROKER_TIMEOUT_SECS",
-                self.timeout.as_secs().to_string(),
+                self.timeout.as_secs().min(300).to_string(),
             )
             .current_dir("/")
             .process_group(0)
@@ -154,7 +154,7 @@ impl Config {
             .env("PATH", "/usr/bin:/bin")
             .env(
                 "AI4MATH_BROKER_TIMEOUT_SECS",
-                self.timeout.as_secs().to_string(),
+                self.timeout.as_secs().min(300).to_string(),
             )
             .current_dir("/")
             .process_group(0)
@@ -183,7 +183,7 @@ impl Config {
             .env("PATH", "/usr/bin:/bin")
             .env(
                 "AI4MATH_BROKER_TIMEOUT_SECS",
-                self.timeout.as_secs().to_string(),
+                self.timeout.as_secs().min(300).to_string(),
             )
             .current_dir("/")
             .process_group(0)
@@ -205,7 +205,7 @@ impl Config {
             .env("PATH", "/usr/bin:/bin")
             .env(
                 "AI4MATH_BROKER_TIMEOUT_SECS",
-                self.timeout.as_secs().to_string(),
+                self.timeout.as_secs().min(300).to_string(),
             )
             .current_dir("/")
             .process_group(0)
@@ -226,7 +226,7 @@ impl Config {
             .env("PATH", "/usr/bin:/bin")
             .env(
                 "AI4MATH_BROKER_TIMEOUT_SECS",
-                self.timeout.as_secs().to_string(),
+                self.timeout.as_secs().min(300).to_string(),
             )
             .current_dir("/")
             .process_group(0)
@@ -291,6 +291,13 @@ mod tests {
             ]
         );
         assert_eq!(command.get_current_dir(), Some(Path::new("/")));
-        assert_eq!(command.get_envs().count(), 1);
+        let envs: Vec<_> = command.get_envs().collect();
+        assert_eq!(envs.len(), 2);
+        assert!(envs.iter().any(|(key, value)| {
+            key.to_string_lossy() == "AI4MATH_BROKER_TIMEOUT_SECS"
+                && value
+                    .map(|value| value.to_string_lossy() == "60")
+                    .unwrap_or(false)
+        }));
     }
 }
