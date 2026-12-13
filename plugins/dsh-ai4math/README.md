@@ -2,7 +2,7 @@
 
 ## English
 
-This local bundle targets **DeepSeek Harness 0.2.2-rc.5** on the Desktop/Web surface, reusing the existing Typert registry, gateway, layout, sidebar, workspace, and locale services. It delivers an integrated AI4Math Workbench, a bottom Live HUD, four right-sidebar companion tabs, and a built-in **AI4Math Chief** Agent Preset (`ai4math-chief`).
+This local bundle targets **DeepSeek Harness 0.3.0-rc.1** on the Desktop/Web surface, reusing the existing Typert registry, gateway, layout, sidebar, workspace, and locale services. It delivers an integrated AI4Math Workbench, a bottom Live HUD, four right-sidebar companion tabs, and a built-in **AI4Math Chief** Agent Preset (`ai4math-chief`).
 
 - **Install & enable**: Run `pnpm install` once inside this directory before adding it via **Plugins → Add plugin** (the four Host packages `@deepseek-ai/dsh-scope`, `@deepseek-ai/dsh-typert-protocol`, `@deepseek-ai/schemastery`, and `zod` are declared in `dependencies`; packed tarballs carry the same declaration). Adding the bundle registers the `preset-ai4math-chief` preset row and inserts `dsh-ai4math` **disabled by default** with `rolePresets: { chief: 'ai4math-chief' }` and empty `proofSlots`.
 - **One-click Workbench (`AI4Math` in left navigation)**: After enabling `dsh-ai4math`, open **AI4Math** from the left sidebar (or click `AI4Math` in the bottom HUD). From the Workbench you can:
@@ -21,7 +21,7 @@ ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" test/installed-bundle-metadata.mjs
 
 ## 中文
 
-此本地 bundle 面向 **DeepSeek Harness 0.2.2-rc.5** 的 Desktop/Web，复用现有的 Typert registry、gateway、布局、侧栏、工作区与语言服务，提供一体化的 **AI4Math 工作台**、底部实时状态栏（Live HUD）、四个右侧栏伴随面板，以及内置的 **AI4Math Chief** Agent Preset（`ai4math-chief`）。
+此本地 bundle 面向 **DeepSeek Harness 0.3.0-rc.1** 的 Desktop/Web，复用现有的 Typert registry、gateway、布局、侧栏、工作区与语言服务，提供一体化的 **AI4Math 工作台**、底部实时状态栏（Live HUD）、四个右侧栏伴随面板，以及内置的 **AI4Math Chief** Agent Preset（`ai4math-chief`）。
 
 - **安装与启用**：按目录安装前，请先在本目录执行一次 `pnpm install`（Host 依赖 `@deepseek-ai/dsh-scope`、`@deepseek-ai/dsh-typert-protocol`、`@deepseek-ai/schemastery`、`zod` 均声明在 `dependencies` 中；打包 tarball 带有相同声明），然后在 DSH **插件 → 添加插件** 中选择此目录或 tarball。添加后会自动注册 `preset-ai4math-chief` 预设，并插入**默认禁用**的 `dsh-ai4math` 插件行（默认配置 `rolePresets: { chief: 'ai4math-chief' }`、`proofSlots: {}`）。
 - **一键工作台（左侧导航栏 `AI4Math`）**：启用 `dsh-ai4math` 后，从左侧栏点击 **AI4Math**（或点击底部 HUD 左侧的 `AI4Math`）即可打开全屏工作台：

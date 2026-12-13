@@ -152,7 +152,7 @@ function installTools(ctx, bridge, roleByPreset, proofSlots) {
       const owned = { role, scope: createScope(agent.ctx, agent), controller: new AbortController() };
       live.set(agent, owned);
       const safeNames = new Set(safeToolsForRole(role));
-      const visible = typeof agent.ctx.tools.definitions === 'function' ? agent.ctx.tools.definitions(agent) : [];
+      const visible = typeof agent.ctx.tools.getAll === 'function' ? agent.ctx.tools.getAll() : [];
       const safe = [...new Set(visible.map(tool => tool.name).filter(name => safeNames.has(name)))];
       const registered = new Set();
       owned.scope.ctx.tools.restrict({ allow:safe });

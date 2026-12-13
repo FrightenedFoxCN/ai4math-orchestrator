@@ -23,7 +23,7 @@ const exports = {
 
 test('bundle manifest declares the exact DSH target and resolves its display resources', () => {
   assert.equal(pkg.name, 'dsh-ai4math');
-  assert.equal(pkg.engines.dsh, '0.2.2-rc.5');
+  assert.equal(pkg.engines.dsh, '>=0.3.0-rc.1');
   assert.deepEqual(pkg.dsh.bundle, { patch: './cordis.patch.yml' });
   assert.equal(pkg.dsh.client.platform, 'web');
   for (const [subpath, target] of Object.entries(exports)) {
